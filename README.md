@@ -225,7 +225,7 @@ A espera implícita é global e passiva. Para confirmar um resultado específico
 **Por que separar `leitor_dados.py` de `automacao_formulario.py`?**
 Se amanhã a fonte de dados mudar de CSV para uma API ou banco de dados, apenas `leitor_dados.py` precisaria ser alterado — a camada de automação permanece intacta, pois depende apenas do formato final (lista de dicionários), não da origem dos dados.
 
-## 🔮 Possíveis melhorias futuras
+## ⚙️ Possíveis melhorias futuras
 
 - [ ] Suporte a múltiplas fontes de dados (Excel, banco de dados, API)
 - [ ] Tratamento de retry automático em caso de falha de confirmação
