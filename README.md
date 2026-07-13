@@ -46,27 +46,26 @@ Ao executar o projeto, o navegador Chrome abre automaticamente, preenche cada ca
 O projeto segue uma **arquitetura em camadas**, separando responsabilidades claramente:
 
 ```
-┌─────────────────────────────────────────────┐
+┌──────────────────────────────────────────────┐
 │                  main.py                     │
 │         (orquestração + logging)             │
-└───────────────┬───────────────┬─────────────┘
-│               │
-┌─────────────▼───┐   ┌───────▼──────────────┐
-│  leitor_dados.py │   │ automacao_formulario │
-│ (camada de dados)│   │  (camada de automação)│
-└─────────────┬────┘   └───────┬──────────────┘
-│                │
-┌────────▼────────┐  ┌────▼─────────┐
-│ candidatos.csv  │  │  Selenium /   │
-│  (fonte de      │  │  formulario.  │
-│   dados)        │  │  html         │
-└─────────────────┘  └───────────────┘
+└─────────────┬────────────────┬───────────────┘
+│             │                │
+┌─────────────▼────┐   ┌───────▼──────────────┐
+│ leitor_dados.py  │   │ automacao_formulario │
+│ (camada de dados)│   │ (camada de automação)│
+└──────────┬───────┘   └─────────┬────────────┘
+│          │                     │
+┌──────────▼────────┐  ┌─────────▼────────┐
+│ candidatos.csv    │  │  Selenium /      │
+│  (fonte de dados) │  │  formulario.html │
+└───────────────────┘  └──────────────────┘
 ▲
 │
-┌──────┴──────┐
-│  config.py  │
+┌──────┴────────┐
+│   config.py   │
 │(configurações)│
-└─────────────┘
+└───────────────┘
 ```
 
 **Princípios aplicados:**
