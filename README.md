@@ -24,6 +24,7 @@ Projeto desenvolvido como parte de um portfólio de automação/RPA, com foco em
 
 ---
 
+<a id="sobre-o-projeto"></a>
 ## 🎯 Sobre o projeto
 
 Este bot resolve um problema comum de RPA: **preenchimento repetitivo de formulários web**. A partir de uma planilha (CSV) com dados de candidatos, o bot:
@@ -37,10 +38,12 @@ Este bot resolve um problema comum de RPA: **preenchimento repetitivo de formul�
 
 O formulário-alvo é um HTML local, criado propositalmente para este projeto (mais detalhes em [Decisões técnicas](#-decisões-técnicas-e-trade-offs)).
 
+<a id="demonstração"></a>
 ## 🎬 Demonstração
 
 Ao executar o projeto, o navegador Chrome abre automaticamente, preenche cada campo do formulário com uma pequena pausa visual entre as ações (para facilitar o acompanhamento), envia a candidatura e confirma a mensagem de sucesso antes de seguir para o próximo candidato.
 
+<a id="arquitetura"></a>
 ## 🏗 Arquitetura
 
 O projeto segue uma **arquitetura em camadas**, separando responsabilidades claramente:
@@ -75,6 +78,7 @@ O projeto segue uma **arquitetura em camadas**, separando responsabilidades clar
 - **Fail fast / validação antecipada:** erros como arquivo CSV inexistente são detectados e sinalizados imediatamente, com mensagens claras.
 - **Rastreabilidade:** toda execução gera log com timestamp, nível de severidade e resultado por candidato — essencial em qualquer automação de produção.
 
+<a id="tecnologias-utilizadas"></a>
 ## 🛠 Tecnologias utilizadas
 
 | Tecnologia | Função no projeto |
@@ -86,6 +90,7 @@ O projeto segue uma **arquitetura em camadas**, separando responsabilidades clar
 | **pathlib** (biblioteca padrão) | Manipulação de caminhos de arquivo multiplataforma |
 | **HTML/CSS/JavaScript** | Formulário de teste utilizado como alvo da automação |
 
+<a id="estrutura-de-pastas"></a>
 ## 📁 Estrutura de pastas
 
 ```
@@ -111,6 +116,7 @@ preenchedor_candidatura/
 └── README.md
 ```
 
+<a id="pré-requisitos"></a>
 ## ✅ Pré-requisitos
 
 Antes de começar, você precisa ter instalado:
@@ -124,6 +130,7 @@ Para verificar sua versão do Python:
 python --version
 ```
 
+<a id="instalação--passo-a-passo"></a>
 ## 🚀 Instalação — passo a passo
 
 ### 1. Clone o repositório
@@ -176,6 +183,7 @@ python main.py
 
 O Chrome deve abrir automaticamente, preencher e enviar a candidatura de cada pessoa listada no CSV, um por vez.
 
+<a id="como-usar"></a>
 ## ▶️ Como usar
 
 Para candidatar novas pessoas, basta editar `data/candidatos.csv` e adicionar novas linhas — **não é necessário alterar nenhum código**. Essa separação entre dados e lógica é intencional: o mesmo bot serve para qualquer volume de candidatos, sem precisar tocar em `main.py` ou nas camadas de automação.
@@ -185,6 +193,7 @@ Para acompanhar o progresso durante a execução, observe:
 - As mensagens no terminal (nível `INFO`/`WARNING`);
 - O arquivo `logs/execucao.log`, gerado/atualizado a cada execução.
 
+<a id="configurações-disponíveis"></a>
 ## ⚙️ Configurações disponíveis
 
 Todas as configurações do projeto ficam centralizadas em `src/config.py`:
@@ -198,6 +207,7 @@ Todas as configurações do projeto ficam centralizadas em `src/config.py`:
 | `CAMINHO_FORMULARIO` | Caminho para o formulário HTML alvo | `formulario/formulario.html` |
 | `CAMINHO_LOG` | Caminho do arquivo de log | `logs/execucao.log` |
 
+<a id="logs-e-rastreabilidade"></a>
 ## 📝 Logs e rastreabilidade
 
 Toda execução é registrada em `logs/execucao.log` e simultaneamente exibida no terminal, no formato:
@@ -213,6 +223,7 @@ Toda execução é registrada em `logs/execucao.log` e simultaneamente exibida n
 
 Isso permite auditar exatamente quais candidaturas foram enviadas com sucesso e quais falharam, sem precisar reproduzir a execução — um requisito básico em qualquer automação usada em ambiente real.
 
+<a id="decisões-técnicas-e-trade-offs"></a>
 ## 🧠 Decisões técnicas e trade-offs
 
 **Por que um formulário HTML local em vez de automatizar um site real de vagas?**
@@ -224,6 +235,7 @@ A espera implícita é global e passiva. Para confirmar um resultado específico
 **Por que separar `leitor_dados.py` de `automacao_formulario.py`?**
 Se amanhã a fonte de dados mudar de CSV para uma API ou banco de dados, apenas `leitor_dados.py` precisaria ser alterado — a camada de automação permanece intacta, pois depende apenas do formato final (lista de dicionários), não da origem dos dados.
 
+<a id="possíveis-melhorias-futuras"></a>
 ## ⚙️ Possíveis melhorias futuras
 
 - [ ] Suporte a múltiplas fontes de dados (Excel, banco de dados, API)
@@ -233,6 +245,7 @@ Se amanhã a fonte de dados mudar de CSV para uma API ou banco de dados, apenas 
 - [ ] Suporte a variáveis de ambiente (.env) para configurações sensíveis
 - [ ] Modo headless com screenshot automático em caso de falha, para debug
 
+<a id="aviso-de-uso-ético"></a>
 ## ⚠️ Aviso de uso ético
 
 Este projeto foi desenvolvido **exclusivamente para fins educacionais e de portfólio**, utilizando um formulário HTML local criado especificamente para essa finalidade. Ele **não automatiza nenhuma plataforma real de vagas** e não deve ser adaptado para esse fim sem antes verificar os termos de uso da plataforma em questão, já que a automação de sites de terceiros sem autorização pode violar políticas de uso e, em alguns casos, legislações aplicáveis.
